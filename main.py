@@ -196,15 +196,16 @@ def write_png(buf):
     ihdr = struct.pack('>IIBBBBB', W, H, 8, 2, 0, 0, 0)
     png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr) +
            chunk(b'IDAT', zlib.compress(rows, 6)) + chunk(b'IEND', b''))
-    os.makedirs('/output', exist_ok=True)
-    with open('/output/entry.png', 'wb') as f:
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, 'entry.png'), 'wb') as f:
         f.write(png)
     return len(png)
 
 
 def main():
     size = write_png(draw())
-    print('wrote /output/entry.png', size, 'bytes')
+    print('wrote entry.png', size, 'bytes')
 
 
 if __name__ == '__main__':
